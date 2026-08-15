@@ -353,8 +353,7 @@ func (wj *WireJacket) findInjector(dependencyType reflect.Type) (string, interfa
 		injectorFunc := reflect.ValueOf(injector)
 		injectorFuncType := injectorFunc.Type()
 		if injectorFuncType.NumOut() > 0 &&
-			injectorFuncType.Out(0).Name() == dependencyType.Name() &&
-			injectorFuncType.Out(0).PkgPath() == dependencyType.PkgPath() {
+			injectorFuncType.Out(0) == dependencyType {
 			return moduleName, injector
 		}
 	}
